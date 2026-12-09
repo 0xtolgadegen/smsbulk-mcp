@@ -1,36 +1,22 @@
 # smsbulk-mcp
 
-An AI-native **SMS + Email verification** [Model Context Protocol](https://modelcontextprotocol.io)
-(MCP) server for [SMSBulk](https://smsbulk.net). Use SMSBulk straight from Claude
-Desktop, Cursor, or any MCP-compatible client — browse the catalog, order
-verification numbers and disposable email addresses, and read back the codes.
+smsbulk-mcp is a [Model Context Protocol](https://modelcontextprotocol.io) (MCP)
+server for [SMSBulk](https://smsbulk.net), an SMS verification number service.
+It lets an AI agent in Claude Desktop, Cursor or another MCP client look up
+SMS verification number prices and stock by service and country, order a
+number or a temporary email address, and read back the verification code.
+
+- Catalog tools (prices, stock, services, countries) are read-only and need no API key.
+- Ordering tools spend from your SMSBulk balance; an optional per-session spend
+  cap (`MAX_SPEND_PER_SESSION`) blocks further orders once reached.
+- Docs: [smsbulk.net/en/docs/mcp-server](https://smsbulk.net/en/docs/mcp-server) ·
+  How receiving SMS online works: [smsbulk.net/en/receive-sms](https://smsbulk.net/en/receive-sms)
 
 > This server exposes **both phone and email** OTP verification: the `email_*`
 > tools order disposable addresses and read back the code, from the same
 > account and balance as the SMS tools.
 
 > **Status: experimental / v0.1.** The tool surface may change.
-
-## Coming from SMS-Activate or DaisySMS?
-
-Both services have closed (SMS-Activate states on its own site that it stopped
-operating on 22 December 2025; DaisySMS states it shut down on 26 March 2026).
-If you are moving an integration, you have two routes on SMSBulk:
-
-- **AI agents and MCP clients:** use this server. `request_number` →
-  `get_status` → `complete` covers the usual buy / poll / confirm loop.
-- **Existing scripts written for the SMS-Activate protocol:** SMSBulk has a
-  protocol-compatible endpoint for the balance, number, status, price, country
-  and rental actions (any other action returns `WRONG_ACTION`). The `country`
-  parameter accepts ISO codes or numeric IDs; the numeric IDs follow SMSBulk's
-  own table, so read them from the country action or send ISO codes. Details:
-  [smsbulk.net/docs/sms-activate](https://smsbulk.net/docs/sms-activate).
-
-Before you pick a replacement, look at delivery rather than the price list:
-SMSBulk publishes success rates by service and country at
-[smsbulk.net/success-rates](https://smsbulk.net/success-rates). Past rates do
-not determine future results. If no code arrives, the charge is refunded to
-your balance automatically.
 
 ## Features
 
@@ -54,8 +40,7 @@ your balance automatically.
 ```bash
 git clone https://github.com/0xtolgadegen/smsbulk-mcp.git
 cd smsbulk-mcp
-npm install
-npm run build
+npm install && npm run build
 ```
 
 This produces `dist/index.js`, the executable MCP server.
@@ -161,6 +146,27 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per-project):
 | `email_reorder`     | `id`                                    | **Spends.** Re-open the same address for another OTP.                  |
 | `email_cancel`      | `id`                                    | Cancel; refunds the wallet if no OTP arrived.                          |
 
+## Coming from SMS-Activate or DaisySMS?
+
+Both services have closed (SMS-Activate states on its own site that it stopped
+operating on 22 December 2025; DaisySMS states it shut down on 26 March 2026).
+If you are moving an integration, you have two routes on SMSBulk:
+
+- **AI agents and MCP clients:** use this server. `request_number` →
+  `get_status` → `complete` covers the usual buy / poll / confirm loop.
+- **Existing scripts written for the SMS-Activate protocol:** SMSBulk has a
+  protocol-compatible endpoint for the balance, number, status, price, country
+  and rental actions (any other action returns `WRONG_ACTION`). The `country`
+  parameter accepts ISO codes or numeric IDs; the numeric IDs follow SMSBulk's
+  own table, so read them from the country action or send ISO codes. Details:
+  [smsbulk.net/docs/sms-activate](https://smsbulk.net/docs/sms-activate).
+
+Before you pick a replacement, look at delivery rather than the price list:
+SMSBulk publishes success rates by service and country at
+[smsbulk.net/success-rates](https://smsbulk.net/success-rates). Past rates do
+not determine future results. If no code arrives, the charge is refunded to
+your balance automatically.
+
 ## Safety & limitations
 
 Please read this — these guards are **convenience seatbelts, not guarantees.**
@@ -207,6 +213,8 @@ When set, the server tracks the **real** cost of each successful order and
 ## Links
 
 - 🌐 Website: [smsbulk.net](https://smsbulk.net)
+- 🤖 MCP server docs: [smsbulk.net/en/docs/mcp-server](https://smsbulk.net/en/docs/mcp-server)
+- 📨 Receive SMS online: [smsbulk.net/en/receive-sms](https://smsbulk.net/en/receive-sms)
 - 🔑 API keys: [smsbulk.net/dashboard/api-keys](https://smsbulk.net/dashboard/api-keys)
 - 📱 SMS API docs: [smsbulk.net/docs/sms-activate](https://smsbulk.net/docs/sms-activate)
 - 📧 Email API docs: [smsbulk.net/docs/email-api](https://smsbulk.net/docs/email-api)

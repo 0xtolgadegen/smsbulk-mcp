@@ -1,7 +1,7 @@
 {
   "name": "smsbulk-mcp",
   "version": "0.1.0",
-  "description": "Model Context Protocol (MCP) server for the SMSBulk SMS & Email verification API.",
+  "description": "MCP server for SMSBulk: look up SMS verification number prices and stock, order numbers or temporary emails, and read codes from AI agents.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://smsbulk.net",
@@ -25,7 +25,8 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
@@ -37,7 +38,11 @@
     "virtual-phone-number",
     "otp",
     "mcp-server",
-    "smsbulk"
+    "smsbulk",
+    "ai-agents",
+    "claude-desktop",
+    "cursor",
+    "price-lookup"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
