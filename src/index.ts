@@ -21,7 +21,7 @@ import { registerWalletTools } from "./tools/wallet.js";
 import { registerEmailTools } from "./tools/email.js";
 
 const NAME = "smsbulk-mcp";
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 interface Config {
   apiKey: string | undefined;
