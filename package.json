@@ -1,6 +1,6 @@
 {
   "name": "smsbulk-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for SMSBulk: look up SMS verification number prices and stock, order numbers or temporary emails, and read codes from AI agents.",
   "type": "module",
   "license": "MIT",

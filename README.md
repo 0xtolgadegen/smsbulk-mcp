@@ -32,18 +32,20 @@ number or a temporary email address, and read back the verification code.
 
 - **Node.js 18+**
 - A **SMSBulk API key** — create one at
-  [smsbulk.net/dashboard/api-keys](https://smsbulk.net/dashboard/api-keys).
+  [smsbulk.net/en/dashboard/api-keys](https://smsbulk.net/en/dashboard/api-keys).
   (The catalog tools work without a key; everything else needs one.)
 
 ## Installation
 
+The server is published on npm as `smsbulk-mcp`. Your MCP client starts it
+with `npx` (see the client examples below), so there is nothing to clone or
+build. To run it once from a terminal:
+
 ```bash
-git clone https://github.com/0xtolgadegen/smsbulk-mcp.git
-cd smsbulk-mcp
-npm install && npm run build
+npx -y smsbulk-mcp
 ```
 
-This produces `dist/index.js`, the executable MCP server.
+To build from source instead, see [From source](#from-source).
 
 ## Configuration
 
@@ -69,8 +71,8 @@ Edit your config file:
 {
   "mcpServers": {
     "smsbulk": {
-      "command": "node",
-      "args": ["/absolute/path/to/smsbulk-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "smsbulk-mcp"],
       "env": {
         "SMSBULK_API_KEY": "your_api_key_here",
         "MAX_SPEND_PER_SESSION": "5"
@@ -90,8 +92,8 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per-project):
 {
   "mcpServers": {
     "smsbulk": {
-      "command": "node",
-      "args": ["/absolute/path/to/smsbulk-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "smsbulk-mcp"],
       "env": {
         "SMSBULK_API_KEY": "your_api_key_here"
       }
@@ -99,6 +101,18 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per-project):
   }
 }
 ```
+
+### From source
+
+```bash
+git clone https://github.com/0xtolgadegen/smsbulk-mcp.git
+cd smsbulk-mcp
+npm install && npm run build
+```
+
+This produces `dist/index.js`, the executable MCP server. In the client
+examples above, use `"command": "node"` and
+`"args": ["/absolute/path/to/smsbulk-mcp/dist/index.js"]` instead of `npx`.
 
 > Replace `/absolute/path/to/smsbulk-mcp` with the real path where you cloned the
 > repo. On Windows, use a full path like
@@ -159,11 +173,11 @@ If you are moving an integration, you have two routes on SMSBulk:
   and rental actions (any other action returns `WRONG_ACTION`). The `country`
   parameter accepts ISO codes or numeric IDs; the numeric IDs follow SMSBulk's
   own table, so read them from the country action or send ISO codes. Details:
-  [smsbulk.net/docs/sms-activate](https://smsbulk.net/docs/sms-activate).
+  [SMS API docs](https://smsbulk.net/en/docs).
 
 Before you pick a replacement, look at delivery rather than the price list:
 SMSBulk publishes success rates by service and country at
-[smsbulk.net/success-rates](https://smsbulk.net/success-rates). Past rates do
+[smsbulk.net/en/success-rates](https://smsbulk.net/en/success-rates). Past rates do
 not determine future results. If no code arrives, the charge is refunded to
 your balance automatically.
 
@@ -207,7 +221,7 @@ When set, the server tracks the **real** cost of each successful order and
 | `Authentication failed (401)`             | Check `SMSBULK_API_KEY` is set and valid. The key is sent as the `x-api-key` header. |
 | `This action requires an API key`         | A paid/account tool was called with no key. Set `SMSBULK_API_KEY`.             |
 | Out of stock / `503`                      | No numbers right now for that service+country. Try another country or service. |
-| Insufficient balance / `400`              | Top up at [smsbulk.net/dashboard](https://smsbulk.net/dashboard).              |
+| Insufficient balance / `400`              | Top up at [smsbulk.net/en/dashboard](https://smsbulk.net/en/dashboard).        |
 | `Rate limit or daily quota exceeded (429)`| Slow down, or wait for the daily quota (UTC) to reset.                         |
 
 ## Links
@@ -215,11 +229,11 @@ When set, the server tracks the **real** cost of each successful order and
 - 🌐 Website: [smsbulk.net](https://smsbulk.net)
 - 🤖 MCP server docs: [smsbulk.net/en/docs/mcp-server](https://smsbulk.net/en/docs/mcp-server)
 - 📨 Receive SMS online: [smsbulk.net/en/receive-sms](https://smsbulk.net/en/receive-sms)
-- 🔑 API keys: [smsbulk.net/dashboard/api-keys](https://smsbulk.net/dashboard/api-keys)
-- 📱 SMS API docs: [smsbulk.net/docs/sms-activate](https://smsbulk.net/docs/sms-activate)
-- 📧 Email API docs: [smsbulk.net/docs/email-api](https://smsbulk.net/docs/email-api)
-- 📚 API documentation: [smsbulk.net/docs](https://smsbulk.net/docs)
-- 📈 Success rates by service and country: [smsbulk.net/success-rates](https://smsbulk.net/success-rates)
+- 🔑 API keys: [smsbulk.net/en/dashboard/api-keys](https://smsbulk.net/en/dashboard/api-keys)
+- 📱 SMS API docs: [smsbulk.net/en/docs](https://smsbulk.net/en/docs)
+- 📧 Email API docs: [smsbulk.net/en/docs/email-api](https://smsbulk.net/en/docs/email-api)
+- 📚 API documentation: [smsbulk.net/en/docs](https://smsbulk.net/en/docs)
+- 📈 Success rates by service and country: [smsbulk.net/en/success-rates](https://smsbulk.net/en/success-rates)
 
 ## License
 
